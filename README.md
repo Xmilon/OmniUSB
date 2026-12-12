@@ -87,7 +87,7 @@ One flat list; the colour of each icon says what it does.
 | 🟧 | Hiren's BootCD PE | Windows PE: password resets, file recovery, Windows repair |
 | 🟧 | SystemRescue | Linux rescue: GParted, fsck, chroot into a broken install |
 | 🟧 | Clonezilla | Clone or image whole disks |
-| 🟪 | Tails | Private live OS through Tor; forgets everything at shutdown |
+| 🟪 | Tails | Private live OS through Tor; forgets everything at shutdown. In a VM, pick "Troubleshooting Mode" in its menu |
 | 🟨 | BIOS variables shell | `setup_var`: change hidden BIOS settings by offset (see the warning below) |
 | 🟨 | UEFI Shell | Firmware shell: run `.efi` tools, flash utilities, inspect variables |
 | 🟥 | ShredOS | Secure wipe with nwipe. **Destroys data**: unplug disks you want to keep |

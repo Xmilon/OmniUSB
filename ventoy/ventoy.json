@@ -153,7 +153,7 @@
       },
       {
         "image": "/Boot/4-Private/30-tails-amd64-7.19.iso",
-        "tip": "Nothing is saved. Connects through Tor."
+        "tip": "Nothing is saved, connects through Tor. Stuck on a grey screen (VMs, some GPUs)? Pick Troubleshooting Mode."
       },
       {
         "image": "/Boot/6-Erase/90-shredos.iso",
