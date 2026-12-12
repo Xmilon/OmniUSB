@@ -19,7 +19,7 @@ if [ "$mode" = uefi ]; then
   vars=$(mktemp); cp /usr/share/edk2/x64/OVMF_VARS.4m.fd "$vars"
   # shellcheck disable=SC2054  # commas are QEMU syntax
   fw=(-drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd -drive if=pflash,format=raw,file="$vars")
-  gfx=(-vga none -device ramfb)  # Windows Setup's screen shows up on ramfb, not on std VGA
+  gfx=(-vga virtio)  # needs qemu-hw-display-virtio-vga; Tails hangs on std VGA
 fi
 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 6G "${fw[@]}" \
   -drive if=none,id=usb,file="$dev",format=raw,snapshot=on \

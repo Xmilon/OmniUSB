@@ -172,7 +172,7 @@ building a second stick doesn't download again.
 
 ## Try it in a VM
 
-On Linux with QEMU (`qemu-system-x86`, `qemu-ui-gtk`, `edk2-ovmf`):
+On Linux with QEMU (`qemu-system-x86`, `qemu-ui-gtk`, `qemu-hw-display-virtio-vga`, `edk2-ovmf`):
 
 ```sh
 scripts/try-in-vm.sh          # UEFI
