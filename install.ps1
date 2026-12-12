@@ -8,8 +8,8 @@
   param([string]$Dir = $env:OMNIUSB_DIR, [switch]$Remove = ($env:OMNIUSB_REMOVE -eq '1'))
   $ErrorActionPreference = 'Stop'
   $ProgressPreference = 'SilentlyContinue'
-  $Version = '1.0.1'
-  $ZipSha = '5b5e4350037ba0e442ce3866798b6fa080661a23b0f950f3e27aa7e483ef167c'
+  $Version = '2.0.0'
+  $ZipSha = '15a689458898df05dd29dfd1aceed9872d64df8e90ac21ded80c3052cc5c6711'
   $Url = "https://github.com/Xmilon/OmniUSB/releases/download/v$Version/omniusb-$Version.zip"
   $Default = Join-Path $env:LOCALAPPDATA 'omniusb'
   $UserPath = [Environment]::GetEnvironmentVariable('Path', 'User'); if (-not $UserPath) { $UserPath = '' }

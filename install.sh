@@ -6,8 +6,8 @@
 # Never uses sudo and never touches a disk: it only puts files in the folder you choose
 # and a 'omniusb' link in ~/.local/bin.
 set -euo pipefail
-VERSION=1.0.1
-TARBALL_SHA=ba619661beb23c3956b2da849e9b8af9b424a435c6824498ba742565d0eb0172
+VERSION=2.0.0
+TARBALL_SHA=7550be881cd721377967c315666630f6dffba8a347bdf1a0f1f53e0d38a4e81c
 URL=https://github.com/Xmilon/OmniUSB/releases/download/v$VERSION/omniusb-$VERSION.tar.gz
 link=$HOME/.local/bin/omniusb
 default=${XDG_DATA_HOME:-$HOME/.local/share}/omniusb
