@@ -1,0 +1,13 @@
+# id	folder	file on the USB	sha256 of that file	download url (.zip/.gz are unpacked; "manual" = you supply it)
+win11	Boot/1-Install	Windows11_x64.iso	bd4307df32bc8af33b39ccecb1174aeb345386630f89a2b86c7a4e36b55ea650	manual
+ubuntu	Boot/1-Install	ubuntu-24.04.5.1-desktop-amd64.iso	4da4a0c9035da8e68a59a838674f403f0a54472c78a83b4fb7f78d03588f85a7	https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.iso
+omarchy	Boot/1-Install	omarchy-4.6.1-x86.iso	9421056d1963885737e2748ccd8e4c64776a04c335588c8dd70c97b621d4a594	https://iso.omarchy.org/omarchy-4.6.1-x86.iso
+arch	Boot/1-Install	archlinux-2026.12.01-x86_64.iso	f8afaefe7db7f33017f6b510526f565867b4482977c68e8b2d3b6471f274f468	https://geo.mirror.pkgbuild.com/iso/2026.12.01/archlinux-2026.12.01-x86_64.iso
+hirens	Boot/2-Rescue	HBCD_PE_x64.iso	16403cdecbb4450452fca4eb6e3aecd3ca5299a430bbac0c31df2e68a990e07c	https://www.hirensbootcd.org/files/HBCD_PE_x64.iso
+sysrescue	Boot/2-Rescue	systemrescue-13.03-amd64.iso	b71b98ba6b92145524cb1a72206b9888a59861ad6fb05d127faf618ca0136891	https://sourceforge.net/projects/systemrescuecd/files/sysresccd-x86/13.03/systemrescue-13.03-amd64.iso/download
+clonezilla	Boot/2-Rescue	clonezilla-live-3.3.5-7-amd64.iso	4e45d76586bfdfa41490141d5f416cfe8d84b9f655a572acd40001b24f123573	https://sourceforge.net/projects/clonezilla/files/clonezilla_live_stable/3.3.5-7/clonezilla-live-3.3.5-7-amd64.iso/download
+memtest	Boot/3-Hardware	memtest86plus.iso	cb2f6567a412ac4adbe9488c6ebc11f83456e40d6a9c568c0c648808705dd42b	https://www.memtest.org/download/v9.10/mt86plus_9.10_x86_64.iso.zip
+shredos	Boot/3-Hardware	shredos.iso	d0ffb8d7b346289db93094dbf1d2a64692b7f7cb179cc1ca76b74fdffbac1414	https://github.com/PartialVolume/shredos.x86_64/releases/download/v2025.11_32_x86-64_0.43.1/shredos-2025.11_32_x86-64_v0.43.1_20261010.iso
+setupvar	Boot/4-Firmware	modGRUBShell.efi	9b469c1a41d0d73e2432c09bfd3ee33be0b40a00bd8927fd4f8a003637b9d54d	https://github.com/datasone/grub-mod-setup_var/releases/download/1.4/modGRUBShell.efi
+uefishell	Boot/4-Firmware	Shell.efi	11edccb514484ee80938d125b507eecef7a9a8bd8a8a5de34f6bbf959c7cafe6	bundled:firmware/Shell.efi
+toolbox	persistence	ubuntu-toolbox.dat	fa28072ed840a583fc1da4874f54b7754af8ce8e059b65bdd9a3bc262c8af43b	https://github.com/Xmilon/megatool/releases/download/toolbox-24.04.5.1/ubuntu-toolbox.dat.gz

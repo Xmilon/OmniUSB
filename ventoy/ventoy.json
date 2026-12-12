@@ -1,0 +1,119 @@
+{
+  "control": [
+    {
+      "VTOY_FILT_DOT_UNDERSCORE_FILE": "1"
+    },
+    {
+      "VTOY_DEFAULT_SEARCH_ROOT": "/Boot"
+    },
+    {
+      "VTOY_DEFAULT_MENU_MODE": "1"
+    },
+    {
+      "VTOY_TREE_VIEW_MENU_STYLE": "1"
+    }
+  ],
+  "theme": {
+    "file": "/ventoy/theme/megatool/theme.txt",
+    "gfxmode": "1024x768",
+    "display_mode": "GUI",
+    "ventoy_left": "8%",
+    "ventoy_top": "26%",
+    "ventoy_color": "#4a5266"
+  },
+  "menu_alias": [
+    {
+      "image": "/Boot/1-Install/Windows11_x64.iso",
+      "alias": "Windows 11  —  install"
+    },
+    {
+      "image": "/Boot/1-Install/ubuntu-24.04.5.1-desktop-amd64.iso",
+      "alias": "Ubuntu 24.04  —  REPAIR TOOLBOX / live / install"
+    },
+    {
+      "image": "/Boot/1-Install/omarchy-4.6.1-x86.iso",
+      "alias": "Omarchy 4.6.1  —  install"
+    },
+    {
+      "image": "/Boot/1-Install/archlinux-2026.12.01-x86_64.iso",
+      "alias": "Arch Linux  —  install"
+    },
+    {
+      "image": "/Boot/2-Rescue/HBCD_PE_x64.iso",
+      "alias": "Hiren's BootCD PE  —  Windows repair & passwords"
+    },
+    {
+      "image": "/Boot/2-Rescue/systemrescue-13.03-amd64.iso",
+      "alias": "SystemRescue  —  Linux rescue, GParted, fsck"
+    },
+    {
+      "image": "/Boot/2-Rescue/clonezilla-live-3.3.5-7-amd64.iso",
+      "alias": "Clonezilla  —  clone / image disks"
+    },
+    {
+      "image": "/Boot/3-Hardware/memtest86plus.iso",
+      "alias": "Memtest86+  —  RAM test"
+    },
+    {
+      "image": "/Boot/3-Hardware/shredos.iso",
+      "alias": "ShredOS  —  SECURE WIPE (destroys data!)"
+    },
+    {
+      "image": "/Boot/4-Firmware/modGRUBShell.efi",
+      "alias": "BIOS hidden settings  —  setup_var shell (UEFI)"
+    },
+    {
+      "image": "/Boot/4-Firmware/Shell.efi",
+      "alias": "UEFI Shell"
+    },
+    {
+      "dir": "/Boot/1-Install",
+      "alias": "Install an OS          Windows 11 · Ubuntu · Omarchy · Arch"
+    },
+    {
+      "dir": "/Boot/2-Rescue",
+      "alias": "Rescue & repair        Hiren's · SystemRescue · Clonezilla"
+    },
+    {
+      "dir": "/Boot/3-Hardware",
+      "alias": "Hardware               Memtest86+ · ShredOS"
+    },
+    {
+      "dir": "/Boot/4-Firmware",
+      "alias": "Firmware / BIOS        setup_var · UEFI Shell"
+    }
+  ],
+  "menu_tip": {
+    "left": "8%",
+    "top": "88%",
+    "color": "#8b93a7",
+    "tips": [
+      {
+        "image": "/Boot/1-Install/ubuntu-24.04.5.1-desktop-amd64.iso",
+        "tip": "Pick 'ubuntu-toolbox.dat' for the persistent repair/benchmark system (stress-ng, smartctl, fio...)."
+      },
+      {
+        "image": "/Boot/1-Install/Windows11_x64.iso",
+        "tip": "TPM / Secure Boot / RAM checks are bypassed automatically."
+      },
+      {
+        "image": "/Boot/3-Hardware/shredos.iso",
+        "tip": "Wipes disks for good. Unplug drives you want to keep."
+      },
+      {
+        "image": "/Boot/4-Firmware/modGRUBShell.efi",
+        "tip": "Writes raw BIOS variables. Wrong offset = no POST until CMOS clear. Secure Boot must be off."
+      }
+    ]
+  },
+  "persistence": [
+    {
+      "image": "/Boot/1-Install/ubuntu-24.04.5.1-desktop-amd64.iso",
+      "backend": [
+        "/persistence/ubuntu-toolbox.dat"
+      ],
+      "autosel": 1,
+      "timeout": 8
+    }
+  ]
+}

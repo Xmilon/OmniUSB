@@ -1,0 +1,45 @@
+desktop-image: "background.png"
+desktop-image-scale-method: "stretch"
+title-text: " "
+message-color: "#c8cedb"
+terminal-box: "terminal_box_*.png"
+
++ boot_menu {
+  left = 8%
+  width = 62%
+  top = 30%
+  height = 52%
+  menu_pixmap_style = "menu_*.png"
+  item_color = "#c8cedb"
+  selected_item_color = "#0b0e14"
+  selected_item_pixmap_style = "select_*.png"
+  item_height = 28
+  item_spacing = 4
+  item_padding = 8
+  item_icon_space = 0
+  scrollbar = true
+  scrollbar_width = 6
+  scrollbar_thumb = "slider_*.png"
+}
+
++ progress_bar {
+  id = "__timeout__"
+  text = "@TIMEOUT_NOTIFICATION_SHORT@"
+  left = 8%
+  width = 62%
+  top = 85%
+  text_color = "#8b93a7"
+  bar_style = "*"
+  highlight_style = "*"
+}
+
++ hbox { left = 74% top = 30% width = 20% height = 25
+  + label { text = "@VTOY_MEM_DISK@" color = "#ff8a3d" align = "left" } }
++ hbox { left = 74% top = 30%+25 width = 20% height = 25
+  + label { text = "@VTOY_ISO_RAW@" color = "#ff8a3d" align = "left" } }
++ hbox { left = 74% top = 30%+50 width = 20% height = 25
+  + label { text = "@VTOY_GRUB2_MODE@" color = "#ff8a3d" align = "left" } }
++ hbox { left = 74% top = 30%+75 width = 20% height = 25
+  + label { text = "@VTOY_WIMBOOT_MODE@" color = "#ff8a3d" align = "left" } }
++ hbox { left = 74% top = 30%+100 width = 20% height = 25
+  + label { text = "@VTOY_ISO_UEFI_DRV@" color = "#ff8a3d" align = "left" } }

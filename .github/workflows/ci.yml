@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: shellcheck -S warning install.sh bin/megatool toolbox/build-toolbox.sh toolbox/shop-report tests/run.sh
+      - name: Tests
+        run: tests/run.sh
+      - name: One-line install from the published release
+        if: startsWith(github.ref, 'refs/heads/main')
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.sh | bash -s -- --dir "$RUNNER_TEMP/mt"
+          ~/.local/bin/megatool list
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests
+        run: tests/run.sh
+      - name: build refuses on macOS, update needs a stick
+        run: |
+          if bin/megatool build --dry-run; then exit 1; fi
+          if bin/megatool verify; then exit 1; fi
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scripts parse
+        shell: powershell
+        run: |
+          foreach ($f in 'install.ps1', 'bin\megatool.ps1') {
+            $errs = $null
+            [void][Management.Automation.Language.Parser]::ParseFile((Resolve-Path $f), [ref]$null, [ref]$errs)
+            if ($errs) { $errs; throw "parse errors in $f" }
+          }
+      - name: Install into a chosen folder, run, refuse bad folders, remove
+        shell: powershell
+        run: |
+          $env:MEGATOOL_DIR = "$env:RUNNER_TEMP\tools\mt"
+          .\install.ps1
+          if (-not (Test-Path "$env:MEGATOOL_DIR\.megatool")) { throw "not installed" }
+          & "$env:MEGATOOL_DIR\bin\megatool.cmd" list
+          & "$env:MEGATOOL_DIR\bin\megatool.cmd" disks
+          & "$env:MEGATOOL_DIR\bin\megatool.cmd" build -DryRun -Disk 99
+          if ($LASTEXITCODE -eq 0) { throw "build accepted a disk that isn't a USB disk" }
+          foreach ($bad in "C:\", $env:USERPROFILE, $env:windir) {
+            $env:MEGATOOL_DIR = $bad
+            $ok = $true; try { .\install.ps1 } catch { $ok = $false }
+            if ($ok) { throw "installer accepted $bad" }
+          }
+          $env:MEGATOOL_DIR = ''; $env:MEGATOOL_REMOVE = '1'
+          .\install.ps1
+          if (Test-Path "$env:RUNNER_TEMP\tools\mt") { throw "not removed" }

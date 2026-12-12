@@ -1,0 +1,24 @@
+#!/bin/bash
+# MEGATOOL repair-shop report: hardware inventory, disk health, temps, optional quick stress test.
+# Usage: sudo shop-report [--stress MINUTES]
+set -u
+[ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
+out=~ubuntu/Desktop/report-$(date +%F_%H%M).txt
+mkdir -p "$(dirname "$out")"
+{
+  echo "== MEGATOOL report $(date) =="
+  echo; echo "== System =="; inxi -Fxxz -c0
+  echo; echo "== Memory modules =="; dmidecode -t memory | grep -E 'Size|Speed|Part Number|Manufacturer|Locator' | grep -v 'No Module'
+  echo; echo "== Temperatures =="; sensors
+  for d in $(lsblk -dno NAME,TYPE | awk '$2=="disk"{print $1}' | grep -v -E '^(loop|zram|sr)'); do
+    echo; echo "== Disk /dev/$d =="; smartctl -H -A -i "/dev/$d"
+  done
+  if [ "${1:-}" = "--stress" ]; then
+    m=${2:-5}
+    echo; echo "== Stress test ${m} min (CPU + RAM) =="
+    stress-ng --cpu 0 --vm 2 --vm-bytes 60% --timeout "${m}m" --metrics-brief --verify
+    echo; echo "== Temperatures after stress =="; sensors
+  fi
+} 2>&1 | tee "$out"
+chown ubuntu: "$out" 2>/dev/null
+echo; echo "Saved: $out"
