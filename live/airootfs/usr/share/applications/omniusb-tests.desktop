@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=OmniUSB Test Center
+Comment=Test, benchmark and report on this PC
+Exec=omniusb-tests
+Icon=utilities-system-monitor
+Categories=System;

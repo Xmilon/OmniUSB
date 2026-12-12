@@ -1,0 +1,16 @@
+#!/bin/bash
+# Battery wear from the kernel's design vs full-charge capacity.
+found=0
+for b in /sys/class/power_supply/BAT*; do
+  [ -d "$b" ] || continue; found=1
+  r() { cat "$b/$1" 2>/dev/null; }
+  full=$(r energy_full || r charge_full); design=$(r energy_full_design || r charge_full_design)
+  echo "== $(basename "$b"): $(r manufacturer) $(r model_name) =="
+  echo "Status:     $(r status), $(r capacity)%"
+  [ -n "$full" ] && [ -n "$design" ] && [ "$design" -gt 0 ] && \
+    echo "Health:     $((full * 100 / design))% of design capacity (wear $((100 - full * 100 / design))%)"
+  echo "Cycles:     $(r cycle_count)"
+  echo
+done
+[ $found = 1 ] || echo "No battery found (desktop PC, or the battery isn't reported)."
+upower -d 2>/dev/null | grep -E 'model|energy-full|capacity|cycle' | sed 's/^ */  /'

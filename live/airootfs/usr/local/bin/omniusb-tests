@@ -1,0 +1,58 @@
+#!/bin/bash
+# OmniUSB Test Center: one list of every test; pick one, it runs, you come back here.
+term() { xfce4-terminal --hold --title="$1" -x bash -c "$2"; }
+
+while true; do
+  choice=$(zenity --list --title="OmniUSB Test Center" --width=760 --height=640 \
+    --text="Pick a test. Reports are saved on the OmniUSB stick, in the OmniUSB-reports folder." \
+    --column=Test --column="What it does" --hide-header \
+    "Full report"        "Hardware, RAM, temperatures, disk health, battery: one text file" \
+    "Full report + stress" "Same, plus 10 minutes of CPU and RAM load" \
+    "CPU stress + temps" "s-tui: load all cores, watch clocks and temperatures live" \
+    "RAM test"           "memtester on 1 GB (for a full test, boot Memtest86+ instead)" \
+    "CPU benchmark"      "sysbench and 7-Zip scores" \
+    "GPU benchmark"      "glmark2 (OpenGL)" \
+    "GPU benchmark (Vulkan)" "vkmark" \
+    "GPU monitor"        "nvtop: GPU load, memory, temperature" \
+    "Disk health"        "GSmartControl: SMART status and self-tests" \
+    "Disk speed"         "KDiskMark: read/write speed" \
+    "Disks and partitions" "GParted" \
+    "Recover files"      "PhotoRec / TestDisk" \
+    "System information" "HardInfo2: every component, plus benchmarks" \
+    "CPU details"        "CPU-X" \
+    "Display test"       "Full-screen colours to find dead or stuck pixels" \
+    "Keyboard test"      "Press every key; the ones that work light up" \
+    "Speakers"           "Left / right voice test" \
+    "Microphone"         "Record 5 seconds and play it back" \
+    "Webcam"             "guvcview" \
+    "Internet speed"     "speedtest" \
+    "Wi-Fi signal"       "wavemon" \
+    "Battery health"     "Design vs current capacity, wear, cycles" \
+    "Reset a Windows password" "chntpw on the Windows disk (guided)" \
+    2>/dev/null) || exit 0
+  case $choice in
+    "Full report")          term "Full report" "sudo shop-report" ;;
+    "Full report + stress") term "Full report + stress" "sudo shop-report --stress 10" ;;
+    "CPU stress + temps")   term "CPU stress" "s-tui" ;;
+    "RAM test")             term "RAM test" "sudo memtester 1G 1" ;;
+    "CPU benchmark")        term "CPU benchmark" "echo '== sysbench, all threads =='; sysbench cpu --threads=\$(nproc) --time=20 run | grep -E 'events per second|total time'; echo; echo '== 7-Zip =='; 7z b | tail -4" ;;
+    "GPU benchmark")        term "glmark2" "glmark2" ;;
+    "GPU benchmark (Vulkan)") term "vkmark" "vkmark" ;;
+    "GPU monitor")          term "GPU monitor" "nvtop" ;;
+    "Disk health")          sudo gsmartcontrol ;;
+    "Disk speed")           kdiskmark ;;
+    "Disks and partitions") sudo gparted ;;
+    "Recover files")        term "TestDisk" "sudo testdisk" ;;
+    "System information")   hardinfo2 ;;
+    "CPU details")          cpu-x ;;
+    "Display test")         omniusb-display-test ;;
+    "Keyboard test")        omniusb-keyboard-test ;;
+    "Speakers")             term "Speakers" "speaker-test -t wav -c 2 -l 2" ;;
+    "Microphone")           term "Microphone" "echo 'Recording 5 seconds: talk now...'; arecord -d 5 -f cd /tmp/mic.wav && echo 'Playing back...' && aplay /tmp/mic.wav" ;;
+    "Webcam")               guvcview ;;
+    "Internet speed")       term "Internet speed" "speedtest-cli --secure" ;;
+    "Wi-Fi signal")         term "Wi-Fi" "wavemon" ;;
+    "Battery health")       term "Battery" "omniusb-battery" ;;
+    "Reset a Windows password") term "Windows password" "sudo omniusb-winpass" ;;
+  esac
+done

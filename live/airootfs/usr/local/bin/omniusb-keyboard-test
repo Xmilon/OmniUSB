@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Press every key: each one that works turns green. Esc twice in a row: quit."""
+import tkinter as tk
+rows = ["Escape F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 Print Delete",
+        "grave 1 2 3 4 5 6 7 8 9 0 minus equal BackSpace",
+        "Tab q w e r t y u i o p bracketleft bracketright backslash",
+        "Caps_Lock a s d f g h j k l semicolon apostrophe Return",
+        "Shift_L z x c v b n m comma period slash Shift_R",
+        "Control_L Super_L Alt_L space Alt_R Control_R Left Up Down Right"]
+root = tk.Tk(); root.title("Keyboard test"); root.configure(bg="#11151f")
+labels, last = {}, [None]
+tk.Label(root, text="Press every key. Working keys turn green. Esc twice: quit.", bg="#11151f", fg="#c8cedb",
+         font=("Inter", 14)).pack(pady=10)
+for r in rows:
+    f = tk.Frame(root, bg="#11151f"); f.pack(pady=3)
+    for k in r.split():
+        w = 12 if k == "space" else max(3, min(len(k), 9))
+        l = tk.Label(f, text=k.replace("_L", "").replace("_R", " R").replace("bracket", "").replace("apostrophe", "'"),
+                     width=w, bg="#2a3040", fg="#c8cedb", font=("Inter", 11), relief="ridge", padx=4, pady=6)
+        l.pack(side="left", padx=2); labels[k.lower()] = l
+other = tk.Label(root, text="Other keys: ", bg="#11151f", fg="#8b93a7", font=("Inter", 11), wraplength=900); other.pack(pady=10)
+def press(e):
+    k = e.keysym.lower()
+    if k in labels: labels[k].configure(bg="#3fb950", fg="#0b0e14")
+    elif k not in other.cget("text").lower(): other.configure(text=other.cget("text") + " " + e.keysym)
+    if k == "escape" and last[0] == "escape": root.destroy()
+    last[0] = k
+root.bind("<KeyPress>", press); root.mainloop()

@@ -7,108 +7,167 @@
       "VTOY_DEFAULT_SEARCH_ROOT": "/Boot"
     },
     {
-      "VTOY_DEFAULT_MENU_MODE": "1"
+      "VTOY_DEFAULT_MENU_MODE": "0"
     },
     {
-      "VTOY_TREE_VIEW_MENU_STYLE": "1"
+      "VTOY_SECONDARY_BOOT_MENU": "0"
     }
   ],
   "theme": {
-    "file": "/ventoy/theme/megatool/theme.txt",
-    "gfxmode": "1024x768",
+    "file": "/ventoy/theme/omniusb/theme.txt",
+    "gfxmode": "1920x1080",
+    "resolution_fit": "1",
     "display_mode": "GUI",
-    "ventoy_left": "8%",
-    "ventoy_top": "26%",
-    "ventoy_color": "#4a5266"
+    "fonts": [
+      "/ventoy/theme/omniusb/omni18.pf2",
+      "/ventoy/theme/omniusb/omni24.pf2"
+    ],
+    "ventoy_left": "86%",
+    "ventoy_top": "96%",
+    "ventoy_color": "#2a3040"
   },
   "menu_alias": [
     {
-      "image": "/Boot/1-Install/Windows11_x64.iso",
-      "alias": "Windows 11  —  install"
+      "image": "/Boot/1-Test/01-OmniUSB-Live.iso",
+      "alias": "OmniUSB Live — test, benchmark & repair this PC"
     },
     {
-      "image": "/Boot/1-Install/ubuntu-24.04.5.1-desktop-amd64.iso",
-      "alias": "Ubuntu 24.04  —  REPAIR TOOLBOX / live / install"
+      "image": "/Boot/1-Test/02-memtest86plus.iso",
+      "alias": "Memtest86+ — RAM test"
     },
     {
-      "image": "/Boot/1-Install/omarchy-4.6.1-x86.iso",
-      "alias": "Omarchy 4.6.1  —  install"
+      "image": "/Boot/2-Install/10-Windows11_x64.iso",
+      "alias": "Windows 11 — install"
     },
     {
-      "image": "/Boot/1-Install/archlinux-2026.12.01-x86_64.iso",
-      "alias": "Arch Linux  —  install"
+      "image": "/Boot/2-Install/11-ubuntu-24.04.5.1-desktop-amd64.iso",
+      "alias": "Ubuntu 24.04 — install / repair toolbox"
     },
     {
-      "image": "/Boot/2-Rescue/HBCD_PE_x64.iso",
-      "alias": "Hiren's BootCD PE  —  Windows repair & passwords"
+      "image": "/Boot/2-Install/12-omarchy-4.6.1-x86.iso",
+      "alias": "Omarchy 4.6.1 — install"
     },
     {
-      "image": "/Boot/2-Rescue/systemrescue-13.03-amd64.iso",
-      "alias": "SystemRescue  —  Linux rescue, GParted, fsck"
+      "image": "/Boot/2-Install/13-archlinux-2026.12.01-x86_64.iso",
+      "alias": "Arch Linux — install"
     },
     {
-      "image": "/Boot/2-Rescue/clonezilla-live-3.3.5-7-amd64.iso",
-      "alias": "Clonezilla  —  clone / image disks"
+      "image": "/Boot/3-Rescue/20-HBCD_PE_x64.iso",
+      "alias": "Hiren's BootCD PE — Windows repair & passwords"
     },
     {
-      "image": "/Boot/3-Hardware/memtest86plus.iso",
-      "alias": "Memtest86+  —  RAM test"
+      "image": "/Boot/3-Rescue/21-systemrescue-13.03-amd64.iso",
+      "alias": "SystemRescue — Linux rescue, GParted, fsck"
     },
     {
-      "image": "/Boot/3-Hardware/shredos.iso",
-      "alias": "ShredOS  —  SECURE WIPE (destroys data!)"
+      "image": "/Boot/3-Rescue/22-clonezilla-live-3.3.5-7-amd64.iso",
+      "alias": "Clonezilla — clone / image disks"
     },
     {
-      "image": "/Boot/4-Firmware/modGRUBShell.efi",
-      "alias": "BIOS hidden settings  —  setup_var shell (UEFI)"
+      "image": "/Boot/4-Private/30-tails-amd64-7.19.iso",
+      "alias": "Tails 7.19 — private live OS (Tor)"
     },
     {
-      "image": "/Boot/4-Firmware/Shell.efi",
+      "image": "/Boot/5-Firmware/40-modGRUBShell.efi",
+      "alias": "BIOS variables shell — setup_var (Intel & AMD)"
+    },
+    {
+      "image": "/Boot/5-Firmware/41-Shell.efi",
       "alias": "UEFI Shell"
     },
     {
-      "dir": "/Boot/1-Install",
-      "alias": "Install an OS          Windows 11 · Ubuntu · Omarchy · Arch"
+      "image": "/Boot/6-Erase/90-shredos.iso",
+      "alias": "ShredOS — WIPE DISKS (destroys data!)"
+    }
+  ],
+  "menu_class": [
+    {
+      "key": "OmniUSB-Live",
+      "class": "live"
     },
     {
-      "dir": "/Boot/2-Rescue",
-      "alias": "Rescue & repair        Hiren's · SystemRescue · Clonezilla"
+      "key": "memtest86plus",
+      "class": "memtest"
     },
     {
-      "dir": "/Boot/3-Hardware",
-      "alias": "Hardware               Memtest86+ · ShredOS"
+      "key": "Windows11",
+      "class": "windows"
     },
     {
-      "dir": "/Boot/4-Firmware",
-      "alias": "Firmware / BIOS        setup_var · UEFI Shell"
+      "key": "ubuntu-",
+      "class": "ubuntu"
+    },
+    {
+      "key": "omarchy-",
+      "class": "omarchy"
+    },
+    {
+      "key": "archlinux-",
+      "class": "arch"
+    },
+    {
+      "key": "HBCD_PE",
+      "class": "hirens"
+    },
+    {
+      "key": "systemrescue",
+      "class": "sysrescue"
+    },
+    {
+      "key": "clonezilla",
+      "class": "clonezilla"
+    },
+    {
+      "key": "tails-",
+      "class": "tails"
+    },
+    {
+      "key": "modGRUBShell",
+      "class": "setupvar"
+    },
+    {
+      "key": "Shell.efi",
+      "class": "uefishell"
+    },
+    {
+      "key": "shredos",
+      "class": "shredos"
     }
   ],
   "menu_tip": {
-    "left": "8%",
+    "left": "5%",
     "top": "88%",
     "color": "#8b93a7",
     "tips": [
       {
-        "image": "/Boot/1-Install/ubuntu-24.04.5.1-desktop-amd64.iso",
-        "tip": "Pick 'ubuntu-toolbox.dat' for the persistent repair/benchmark system (stress-ng, smartctl, fio...)."
+        "image": "/Boot/2-Install/11-ubuntu-24.04.5.1-desktop-amd64.iso",
+        "tip": "Picks the repair toolbox (persistence) after 8 s. Then choose 'Try or Install Ubuntu'."
       },
       {
-        "image": "/Boot/1-Install/Windows11_x64.iso",
+        "image": "/Boot/2-Install/10-Windows11_x64.iso",
         "tip": "TPM / Secure Boot / RAM checks are bypassed automatically."
       },
       {
-        "image": "/Boot/3-Hardware/shredos.iso",
+        "image": "/Boot/1-Test/01-OmniUSB-Live.iso",
+        "tip": "Desktop with the Test Center: CPU, RAM, GPU, disk, battery, screen, keyboard, report."
+      },
+      {
+        "image": "/Boot/4-Private/30-tails-amd64-7.19.iso",
+        "tip": "Nothing is saved. Connects through Tor."
+      },
+      {
+        "image": "/Boot/6-Erase/90-shredos.iso",
         "tip": "Wipes disks for good. Unplug drives you want to keep."
       },
       {
-        "image": "/Boot/4-Firmware/modGRUBShell.efi",
-        "tip": "Writes raw BIOS variables. Wrong offset = no POST until CMOS clear. Secure Boot must be off."
+        "image": "/Boot/5-Firmware/40-modGRUBShell.efi",
+        "tip": "Writes raw BIOS variables. Wrong offset = no POST until CMOS clear. Secure Boot off."
       }
     ]
   },
   "persistence": [
     {
-      "image": "/Boot/1-Install/ubuntu-24.04.5.1-desktop-amd64.iso",
+      "image": "/Boot/2-Install/11-ubuntu-24.04.5.1-desktop-amd64.iso",
       "backend": [
         "/persistence/ubuntu-toolbox.dat"
       ],

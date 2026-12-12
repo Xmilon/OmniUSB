@@ -1,0 +1,14 @@
+[Unit]
+Description=Create the passwordless live user
+Before=display-manager.service
+ConditionPathExists=!/home/live
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/useradd -m -G wheel,video,audio,input,storage -s /bin/bash live
+ExecStart=/usr/bin/passwd -d live
+ExecStart=/usr/bin/groupadd -r -f autologin
+ExecStart=/usr/bin/gpasswd -a live autologin
+
+[Install]
+WantedBy=multi-user.target

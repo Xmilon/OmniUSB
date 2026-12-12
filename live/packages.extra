@@ -1,0 +1,88 @@
+# Desktop
+xorg-server
+xorg-xinit
+xf86-video-amdgpu
+xf86-video-intel
+xf86-video-nouveau
+xf86-video-vesa
+mesa
+vulkan-radeon
+vulkan-intel
+vulkan-nouveau
+vulkan-swrast
+xfce4
+xfce4-pulseaudio-plugin
+xfce4-whiskermenu-plugin
+xfce4-taskmanager
+lightdm
+lightdm-gtk-greeter
+networkmanager
+network-manager-applet
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+pavucontrol
+noto-fonts
+ttf-dejavu
+inter-font
+papirus-icon-theme
+firefox
+mousepad
+ristretto
+gvfs
+udisks2
+polkit-gnome
+# Test center
+zenity
+python
+tk
+# CPU / RAM / stress
+stress-ng
+s-tui
+memtester
+sysbench
+7zip
+# Disks
+smartmontools
+gsmartcontrol
+nvme-cli
+hdparm
+kdiskmark
+fio
+gnome-disk-utility
+gparted
+testdisk
+ddrescue
+ntfs-3g
+exfatprogs
+dosfstools
+# GPU
+mesa-utils
+vulkan-tools
+glmark2
+vkmark
+nvtop
+# System info
+hardinfo2
+cpu-x
+inxi
+hwinfo
+lshw
+dmidecode
+lm_sensors
+upower
+acpi
+btop
+htop
+# Peripherals and network
+guvcview
+evtest
+alsa-utils
+speedtest-cli
+iperf3
+wavemon
+ethtool
+# Windows repair from Linux
+chntpw
+xorg-xrandr

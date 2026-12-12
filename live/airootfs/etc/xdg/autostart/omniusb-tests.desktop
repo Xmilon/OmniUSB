@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=OmniUSB Test Center
+Exec=omniusb-session

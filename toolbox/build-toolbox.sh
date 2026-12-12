@@ -4,8 +4,8 @@
 # Runs apt inside a chroot of the ISO's live layer stack; never boots anything on this PC.
 set -euo pipefail
 ISO=$1; OUT=$2; SIZE_MB=${3:-8192}
-# Ventoy's CreatePersistentImg.sh; 'megatool build' leaves Ventoy in its cache.
-VT=${VENTOY_DIR:-$(eval echo "~${SUDO_USER:-$USER}")/.cache/megatool/ventoy-1.1.19}
+# Ventoy's CreatePersistentImg.sh; 'omniusb build' leaves Ventoy in its cache.
+VT=${VENTOY_DIR:-$(eval echo "~${SUDO_USER:-$USER}")/.cache/omniusb/ventoy-1.1.19}
 [ -x "$VT/CreatePersistentImg.sh" ] || { echo "set VENTOY_DIR to an extracted ventoy-*-linux folder" >&2; exit 1; }
 W=$(mktemp -d /tmp/toolbox.XXXX)
 mkdir -p "$W"/{iso,p,root} "$W"/l1 "$W"/l2 "$W"/l3

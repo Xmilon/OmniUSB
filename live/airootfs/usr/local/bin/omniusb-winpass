@@ -1,0 +1,17 @@
+#!/bin/bash
+# Guided Windows local-account password reset with chntpw. Works on local accounts only, not
+# Microsoft accounts, and not on BitLocker-encrypted disks.
+set -e
+mnt=/mnt/windows; mkdir -p "$mnt"
+for p in $(lsblk -lnpo NAME,FSTYPE | awk '$2=="ntfs"{print $1}'); do
+  mount -o ro "$p" "$mnt" 2>/dev/null || continue
+  if [ -f "$mnt/Windows/System32/config/SAM" ]; then umount "$mnt"; win=$p; break; fi
+  umount "$mnt"
+done
+[ -n "${win:-}" ] || { echo "No Windows installation found (or it's BitLocker-encrypted / hibernated)."; exit 1; }
+echo "Windows found on $win."
+read -r -p "Mount it read-write and open the password editor? [y/N] " a; [ "$a" = y ] || exit 0
+ntfs-3g "$win" "$mnt" || { echo "Windows is hibernated or Fast Startup is on; shut it down fully first."; exit 1; }
+trap 'cd /; umount "$mnt"' EXIT
+cd "$mnt/Windows/System32/config"
+chntpw -i SAM

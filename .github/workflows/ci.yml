@@ -12,14 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: ShellCheck
-        run: shellcheck -S warning install.sh bin/megatool toolbox/build-toolbox.sh toolbox/shop-report tests/run.sh scripts/try-in-vm.sh scripts/release.sh
+        run: shellcheck -S warning install.sh bin/omniusb toolbox/build-toolbox.sh toolbox/shop-report tests/run.sh scripts/try-in-vm.sh scripts/release.sh
       - name: Tests
         run: tests/run.sh
       - name: One-line install from the published release
         if: startsWith(github.ref, 'refs/heads/main')
         run: |
           curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.sh | bash -s -- --dir "$RUNNER_TEMP/mt"
-          ~/.local/bin/megatool list
+          ~/.local/bin/omniusb list
 
   macos:
     runs-on: macos-latest
@@ -29,8 +29,8 @@ jobs:
         run: tests/run.sh
       - name: build refuses on macOS, update needs a stick
         run: |
-          if bin/megatool build --dry-run; then exit 1; fi
-          if bin/megatool verify; then exit 1; fi
+          if bin/omniusb build --dry-run; then exit 1; fi
+          if bin/omniusb verify; then exit 1; fi
 
   windows:
     runs-on: windows-latest
@@ -39,7 +39,7 @@ jobs:
       - name: Scripts parse
         shell: powershell
         run: |
-          foreach ($f in 'install.ps1', 'bin\megatool.ps1') {
+          foreach ($f in 'install.ps1', 'bin\omniusb.ps1') {
             $errs = $null
             [void][Management.Automation.Language.Parser]::ParseFile((Resolve-Path $f), [ref]$null, [ref]$errs)
             if ($errs) { $errs | ForEach-Object { Write-Host "$f line $($_.Extent.StartLineNumber): $($_.Message)" }; throw "parse errors in $f" }
@@ -47,19 +47,19 @@ jobs:
       - name: Install into a chosen folder, run, refuse bad folders, remove
         shell: powershell
         run: |
-          $env:MEGATOOL_DIR = "$env:RUNNER_TEMP\tools\mt"
+          $env:OMNIUSB_DIR = "$env:RUNNER_TEMP\tools\mt"
           .\install.ps1
-          if (-not (Test-Path "$env:MEGATOOL_DIR\.megatool")) { throw "not installed" }
-          & "$env:MEGATOOL_DIR\bin\megatool.cmd" list
-          & "$env:MEGATOOL_DIR\bin\megatool.cmd" disks
-          & "$env:MEGATOOL_DIR\bin\megatool.cmd" build -DryRun -Disk 99
+          if (-not (Test-Path "$env:OMNIUSB_DIR\.omniusb")) { throw "not installed" }
+          & "$env:OMNIUSB_DIR\bin\omniusb.cmd" list
+          & "$env:OMNIUSB_DIR\bin\omniusb.cmd" disks
+          & "$env:OMNIUSB_DIR\bin\omniusb.cmd" build -DryRun -Disk 99
           if ($LASTEXITCODE -eq 0) { throw "build accepted a disk that isn't a USB disk" }
           foreach ($bad in "C:\", $env:USERPROFILE, $env:windir) {
-            $env:MEGATOOL_DIR = $bad
+            $env:OMNIUSB_DIR = $bad
             $ok = $true; try { .\install.ps1 } catch { $ok = $false }
             if ($ok) { throw "installer accepted $bad" }
           }
-          $env:MEGATOOL_DIR = ''; $env:MEGATOOL_REMOVE = '1'
+          $env:OMNIUSB_DIR = ''; $env:OMNIUSB_REMOVE = '1'
           .\install.ps1
           if (Test-Path "$env:RUNNER_TEMP\tools\mt") { throw "not removed" }
           exit 0
@@ -67,7 +67,7 @@ jobs:
         if: startsWith(github.ref, 'refs/heads/main')
         shell: powershell
         run: |
-          $env:MEGATOOL_REMOVE = ''; $env:MEGATOOL_DIR = "$env:RUNNER_TEMP\oneline\mt"
+          $env:OMNIUSB_REMOVE = ''; $env:OMNIUSB_DIR = "$env:RUNNER_TEMP\oneline\mt"
           irm https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.ps1 | iex
-          & "$env:MEGATOOL_DIR\bin\megatool.cmd" version
-          if ($LASTEXITCODE -ne 0) { throw "megatool didn't run" }
+          & "$env:OMNIUSB_DIR\bin\omniusb.cmd" version
+          if ($LASTEXITCODE -ne 0) { throw "omniusb didn't run" }

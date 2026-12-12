@@ -1,0 +1,15 @@
+#!/bin/bash
+# First thing after login: dark theme, OmniUSB wallpaper, then the Test Center.
+xfconf-query -c xsettings -p /Net/ThemeName -n -t string -s Adwaita-dark
+xfconf-query -c xsettings -p /Net/IconThemeName -n -t string -s Papirus-Dark
+xfconf-query -c xsettings -p /Gtk/FontName -n -t string -s "Inter 11"
+gsettings set org.gnome.desktop.interface color-scheme prefer-dark 2>/dev/null  # GTK4 dialogs (zenity)
+sleep 2  # let xfdesktop start
+for mon in $(xrandr --listmonitors | awk 'NR>1{print $NF}'); do
+  for ws in 0 1 2 3; do
+    p=/backdrop/screen0/monitor$mon/workspace$ws
+    xfconf-query -c xfce4-desktop -p "$p/last-image" -n -t string -s /usr/share/backgrounds/omniusb/wallpaper.png
+    xfconf-query -c xfce4-desktop -p "$p/image-style" -n -t int -s 5
+  done
+done
+exec omniusb-tests

@@ -1,0 +1,35 @@
+#!/bin/bash
+# OmniUSB check-in report: hardware, RAM, temperatures, disk health, battery, optional stress test.
+# Saved on the OmniUSB stick (OmniUSB-reports/) when it can be found, else on the desktop.
+# Usage: sudo shop-report [--stress MINUTES]
+set -u
+[ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
+dir=/home/live/Desktop
+part=$(blkid -L OMNIUSB 2>/dev/null || true)
+if [ -n "$part" ]; then
+  m=$(findmnt -no TARGET "$part" | head -1)
+  [ -n "$m" ] || { m=/mnt/omniusb; mkdir -p "$m"; mount "$part" "$m" 2>/dev/null || m=""; }
+  [ -n "$m" ] && dir=$m/OmniUSB-reports
+fi
+mkdir -p "$dir"
+vendor=$(cat /sys/class/dmi/id/sys_vendor 2>/dev/null | tr -cd '[:alnum:]')
+model=$(cat /sys/class/dmi/id/product_name 2>/dev/null | tr -cd '[:alnum:]')
+out=$dir/$(date +%F_%H%M)_${vendor:-pc}_${model:-unknown}.txt
+{
+  echo "== OmniUSB report $(date) =="
+  echo; echo "== System =="; inxi -Fxxz -c0
+  echo; echo "== Memory modules =="; dmidecode -t memory | grep -E 'Size|Speed|Part Number|Manufacturer|Locator' | grep -v 'No Module'
+  echo; echo "== Temperatures =="; sensors
+  echo; echo "== Battery =="; omniusb-battery
+  for d in $(lsblk -dno NAME,TYPE,TRAN | awk '$2=="disk" && $3!="usb"{print $1}'); do
+    echo; echo "== Disk /dev/$d =="; smartctl -H -A -i "/dev/$d"
+  done
+  if [ "${1:-}" = "--stress" ]; then
+    m=${2:-5}
+    echo; echo "== Stress test ${m} min (CPU + RAM) =="
+    stress-ng --cpu 0 --vm 2 --vm-bytes 60% --timeout "${m}m" --metrics-brief --verify
+    echo; echo "== Temperatures after stress =="; sensors
+  fi
+} 2>&1 | tee "$out"
+sync
+echo; echo "Saved: $out"
