@@ -9,7 +9,7 @@
   $ErrorActionPreference = 'Stop'
   $ProgressPreference = 'SilentlyContinue'
   $Version = '1.0.0'
-  $ZipSha = '__ZIP_SHA__'
+  $ZipSha = '4fa8958ed14f2325856ffe37396f4ec284d6b2034daea340bbcbd503a3e64a5d'
   $Url = "https://github.com/Xmilon/megatool/releases/download/v$Version/megatool-$Version.zip"
   $Default = Join-Path $env:LOCALAPPDATA 'megatool'
   $UserPath = [Environment]::GetEnvironmentVariable('Path', 'User'); if (-not $UserPath) { $UserPath = '' }
