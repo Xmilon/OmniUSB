@@ -62,3 +62,4 @@ jobs:
           $env:MEGATOOL_DIR = ''; $env:MEGATOOL_REMOVE = '1'
           .\install.ps1
           if (Test-Path "$env:RUNNER_TEMP\tools\mt") { throw "not removed" }
+          exit 0

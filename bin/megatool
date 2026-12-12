@@ -237,7 +237,7 @@ case $cmd in
   download) download_all ;;
   build) build ;;
   update) m=$(find_mount); download_all; [ "$dry" = 1 ] || { copy_to "$m"; verify_on "$m"; } ;;
-  verify) verify_on "$(find_mount)" ;;
+  verify) m=$(find_mount); verify_on "$m" ;;
   version|--version) echo "megatool $VERSION" ;;
   help|-h|--help) usage ;;
   *) usage; exit 1 ;;
