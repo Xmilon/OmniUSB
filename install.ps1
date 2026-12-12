@@ -8,8 +8,8 @@
   param([string]$Dir = $env:MEGATOOL_DIR, [switch]$Remove = ($env:MEGATOOL_REMOVE -eq '1'))
   $ErrorActionPreference = 'Stop'
   $ProgressPreference = 'SilentlyContinue'
-  $Version = '1.0.0'
-  $ZipSha = '4fa8958ed14f2325856ffe37396f4ec284d6b2034daea340bbcbd503a3e64a5d'
+  $Version = '1.0.1'
+  $ZipSha = '5b5e4350037ba0e442ce3866798b6fa080661a23b0f950f3e27aa7e483ef167c'
   $Url = "https://github.com/Xmilon/megatool/releases/download/v$Version/megatool-$Version.zip"
   $Default = Join-Path $env:LOCALAPPDATA 'megatool'
   $UserPath = [Environment]::GetEnvironmentVariable('Path', 'User'); if (-not $UserPath) { $UserPath = '' }

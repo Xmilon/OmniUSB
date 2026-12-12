@@ -6,8 +6,8 @@
 # Never uses sudo and never touches a disk: it only puts files in the folder you choose
 # and a 'megatool' link in ~/.local/bin.
 set -euo pipefail
-VERSION=1.0.0
-TARBALL_SHA=794ad36084a0c8352f84c612c4d4fdaf00eaa2c7cdb13d609df560a785acc3a1
+VERSION=1.0.1
+TARBALL_SHA=ba619661beb23c3956b2da849e9b8af9b424a435c6824498ba742565d0eb0172
 URL=https://github.com/Xmilon/megatool/releases/download/v$VERSION/megatool-$VERSION.tar.gz
 link=$HOME/.local/bin/megatool
 default=${XDG_DATA_HOME:-$HOME/.local/share}/megatool
