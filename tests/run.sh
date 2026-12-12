@@ -39,7 +39,7 @@ printf '#!/bin/sh\n' > "$t/fake/swapon"
 chmod +x "$t/fake/"*
 # -b is false for fake paths, so test a copy that treats them as block devices.
 sed 's/\[ -b "\$src" \]/[ -n "$src" ]/g' "$root/bin/megatool" > "$t/mt"; chmod +x "$t/mt"
-out=$(PATH="$t/fake:$PATH" bash -c "source <(sed -n '/^system_disks()/,/^}/p;/^usb_disks()/,/^}/p' '$t/mt'); usb_disks")
+out=$(PATH="$t/fake:$PATH" bash -c "eval \"\$(sed -n '/^system_disks()/,/^}/p;/^usb_disks()/,/^}/p' '$t/mt')\"; usb_disks")
 [ "$out" = "/dev/sda 57.7G Stick A" ] && pass "only the non-system USB disk is offered" || fail "disk filter gave: $out"
 
 # --- installer: chosen folder, refusals, remove ---

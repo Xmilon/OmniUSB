@@ -2,7 +2,7 @@
 # megatool: build and maintain the MEGATOOL multiboot USB (Linux and macOS).
 set -euo pipefail
 
-VERSION=1.0.0
+VERSION=1.0.1
 VENTOY_VER=1.1.19
 VENTOY_SHA=7eaa775fc5ecaef75ee81b5f0e98c976560db8e1d4032190ea8d70144da1e4a9
 LABEL=MEGATOOL

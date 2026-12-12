@@ -42,7 +42,7 @@ jobs:
           foreach ($f in 'install.ps1', 'bin\megatool.ps1') {
             $errs = $null
             [void][Management.Automation.Language.Parser]::ParseFile((Resolve-Path $f), [ref]$null, [ref]$errs)
-            if ($errs) { $errs; throw "parse errors in $f" }
+            if ($errs) { $errs | ForEach-Object { Write-Host "$f line $($_.Extent.StartLineNumber): $($_.Message)" }; throw "parse errors in $f" }
           }
       - name: Install into a chosen folder, run, refuse bad folders, remove
         shell: powershell

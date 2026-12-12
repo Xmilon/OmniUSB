@@ -14,7 +14,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
-$Version = '1.0.0'
+$Version = '1.0.1'
 $VentoyVer = '1.1.19'
 $VentoySha = '08c5b2ffabcb81da89eb24fc3607842cb58ada3ee67579f16682208aef685b00'
 $Label = 'MEGATOOL'
@@ -184,7 +184,7 @@ switch ($Command) {
   'version' { "megatool $Version" }
   default {
     @"
-megatool $Version: multiboot USB for installing, rescuing, repairing and benchmarking PCs.
+megatool ${Version}: multiboot USB for installing, rescuing, repairing and benchmarking PCs.
 
   megatool list                  what goes on the stick, and what's already downloaded
   megatool disks                 USB disks it is allowed to write to
