@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: ShellCheck
-        run: shellcheck -S warning install.sh bin/megatool toolbox/build-toolbox.sh toolbox/shop-report tests/run.sh
+        run: shellcheck -S warning install.sh bin/megatool toolbox/build-toolbox.sh toolbox/shop-report tests/run.sh scripts/try-in-vm.sh scripts/release.sh
       - name: Tests
         run: tests/run.sh
       - name: One-line install from the published release

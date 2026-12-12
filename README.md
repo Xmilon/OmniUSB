@@ -137,6 +137,19 @@ building a second stick doesn't download again.
 **Adding your own ISOs:** copy any `.iso`, `.img` or `.efi` into the stick's
 `Boot/` folder (or a new folder inside it). It shows up in the menu on next boot.
 
+## Try it in a VM
+
+On Linux with QEMU (`qemu-system-x86`, `qemu-ui-gtk`, `edk2-ovmf`):
+
+```sh
+scripts/try-in-vm.sh          # UEFI
+scripts/try-in-vm.sh bios     # old-PC legacy BIOS
+```
+
+It boots the plugged-in MEGATOOL stick in a window. The VM's writes go to a temporary file that is
+thrown away when the window closes, so the stick stays as it is, and none of your PC's disks are
+attached.
+
 ## Tested
 
 - Every entry booted in QEMU/KVM with OVMF (UEFI): Windows 11 Setup, Ubuntu
